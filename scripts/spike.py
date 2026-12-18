@@ -1,3 +1,5 @@
+import os
+os.environ["QSG_RENDER_LOOP"]="basic"
 from pathlib import Path
 from PySide6.QtCore import Qt,QUrl,qVersion
 from PySide6.QtQuick import QQuickView,QQuickWindow

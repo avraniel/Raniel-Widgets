@@ -1,0 +1,27 @@
+6.12.1 Segoe UI
+Board GraphicsApi.Direct3D11 PySide6.QtCore.QSize(300, 164) 0 1.0
+0 Segoe UI
+1 Chakra Petch
+2 Orbitron
+3 Barlow
+4 Poppins
+5 Segoe UI
+ConfigAppearance GraphicsApi.Direct3D11 PySide6.QtCore.QSize(520, 420) 255 1.0
+6.12.1 Segoe UI
+Board GraphicsApi.Direct3D11 PySide6.QtCore.QSize(450, 246) 0 1.5
+0 Segoe UI
+1 Chakra Petch
+2 Orbitron
+3 Barlow
+4 Poppins
+5 Segoe UI
+ConfigAppearance GraphicsApi.Direct3D11 PySide6.QtCore.QSize(780, 630) 255 1.5
+6.12.1 Segoe UI
+Board GraphicsApi.Direct3D11 PySide6.QtCore.QSize(600, 328) 0 2.0
+0 Segoe UI
+1 Chakra Petch
+2 Orbitron
+3 Barlow
+4 Poppins
+5 Segoe UI
+ConfigAppearance GraphicsApi.Direct3D11 PySide6.QtCore.QSize(1040, 840) 255 2.0

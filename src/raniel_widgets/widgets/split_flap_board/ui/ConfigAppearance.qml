@@ -6,7 +6,8 @@ import QtQuick.Layouts
 Item {
     id: page
     implicitWidth: 520
-    implicitHeight: 610
+    implicitHeight: 420
+    QQC.Pane { anchors.fill: parent }
     signal action(string command)
     function i18n(s, n) { return s.replace("%1", n) }
 
@@ -38,7 +39,7 @@ Item {
             Layout.fillWidth: true
             contentWidth: availableWidth
             GridLayout {
-                width: parent.width
+                width: page.width - 44
                 columns: 2
                 rowSpacing: 8
         QQC.Label { text: i18n("Color theme") }
