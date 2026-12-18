@@ -71,6 +71,13 @@ class BoardWindow(QQuickView):
             getattr(self.page,"cfg_"+key+"Changed").connect(self.preview)
         self.menu = QMenu()
         self.menu.addAction("Configure Split-Flap Board…", self.configure)
+        self.size_menu = self.menu.addMenu("Size")
+        for percent in (100, 125, 150, 175, 200, 250, 300):
+            action = self.size_menu.addAction(f"{percent}%")
+            action.setCheckable(True)
+            action.setData(percent)
+        self.size_menu.aboutToShow.connect(self.update_sizes)
+        self.size_menu.triggered.connect(self.select_size)
         self.lock = self.menu.addAction("Lock position")
         self.lock.setCheckable(True)
         self.lock.setChecked(h["locked"])
@@ -131,6 +138,23 @@ class BoardWindow(QQuickView):
         areas = [s.availableGeometry() for s in QApplication.screens()]
         if areas:
             self.setGeometry(constrain(self.geometry(),areas))
+
+    def preset_size(self, percent):
+        width = self.board.property("idealWidth")
+        height = self.board.property("idealHeight")
+        return QSize(round(width * percent / 100), round(height * percent / 100))
+
+    def update_sizes(self):
+        area = self.screen().availableGeometry()
+        for action in self.size_menu.actions():
+            size = self.preset_size(action.data())
+            action.setChecked(self.size() == size)
+            action.setEnabled(area.size().expandedTo(size) == area.size())
+
+    def select_size(self, action):
+        rect = QRect(self.position(), self.preset_size(action.data()))
+        self.setGeometry(constrain(rect, [self.screen().availableGeometry()]))
+        self.persist()
 
     def restore(self):
         screen = QApplication.primaryScreen()

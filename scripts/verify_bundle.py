@@ -7,7 +7,8 @@ import subprocess
 import tempfile
 import zipfile
 
-archive = Path("dist/RanielWidgets.zip")
+import sys
+archive = Path(sys.argv[1] if len(sys.argv)>1 else "dist")/"RanielWidgets.zip"
 with archive.open("rb") as stream:
     digest = hashlib.file_digest(stream,"sha256").hexdigest()
 assert digest == archive.with_suffix(".zip.sha256").read_text().split()[0]
@@ -20,9 +21,12 @@ with tempfile.TemporaryDirectory(prefix="RanielBundle-") as directory:
         z.extractall(root)
     bundle = root/"RanielWidgets"
     assets = bundle/"_internal/raniel_widgets/widgets"
-    for path in Path("src/raniel_widgets/widgets").rglob("*"):
-        if path.is_file():
-            assert path.read_bytes()==(assets/path.relative_to("src/raniel_widgets/widgets")).read_bytes()
+    source = Path("src/raniel_widgets/widgets/split_flap_board")
+    expected = {p.relative_to(source) for pattern in ("ui/*.qml","manifest.json","fonts/*.ttf","fonts/*-OFL.txt") for p in source.glob(pattern)}
+    packaged = assets/"split_flap_board"
+    assert {p.relative_to(packaged) for p in packaged.rglob("*") if p.is_file()} == expected
+    for name in expected:
+        assert (source/name).read_bytes() == (packaged/name).read_bytes()
     assert (bundle/"licenses/LGPL-3.0-only.txt").is_file()
     assert (bundle/"README.md").read_bytes()==Path("README.md").read_bytes()
     print("CRC, Windows assets, notices and README verified")

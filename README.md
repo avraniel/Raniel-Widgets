@@ -7,6 +7,7 @@ Standalone Split-Flap Board based on avraniel/kdewidget v1.17. This is a local W
 Extract the entire RanielWidgets.zip. Open RanielWidgets/RanielWidgets.exe with its _internal folder beside it. No Python installation, KDE, network, admin access or additional desktop host is required to run the bundle. Keep the folder in place if you enable startup.
 
 - Right-click the board or tray icon for Configure, Lock position, Restore position and size, font selection, startup or Quit.
+- Right-click the board or tray icon and choose Size. Try 150% or 200% for a larger clock. Presets use the current layout and are saved automatically.
 - Drag an unlocked board to move it. Drag the bottom-right 18 logical pixels to resize it. The original layout scales uniformly in the available rectangle.
 - Configure previews changes live. Apply saves, OK saves and closes, Cancel or closing the window discards the draft. Restore Defaults stages the original appearance.
 - A single tray click brings the board back. Double-click opens settings. The normal transparent tool window can be covered or hidden by Show Desktop. It is not attached to Explorer.

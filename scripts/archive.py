@@ -1,6 +1,7 @@
 from pathlib import Path
 import hashlib,zipfile
-folder=Path("dist/RanielWidgets")
+import sys
+folder=Path(sys.argv[1] if len(sys.argv)>1 else "dist")/"RanielWidgets"
 archive=folder.with_suffix(".zip")
 with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED,compresslevel=5) as z:
     for path in sorted(folder.rglob("*")):
