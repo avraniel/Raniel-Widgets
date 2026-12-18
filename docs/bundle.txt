@@ -1,0 +1,5 @@
+SHA256 bf0bfe52ffcf6ca7fc3690d1e244b6d184f5b769edf79fde9dc52c65262bcc49
+CRC, Windows assets, notices and README verified
+INFO:root:Smoke check True GraphicsApi.Direct3D11
+
+Extracted app and settings passed with isolated temp directory and system-only PATH
