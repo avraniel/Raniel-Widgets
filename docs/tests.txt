@@ -1,4 +1,4 @@
-.QtTest fold duration (ms) 320.47 samples 22
+.QtTest fold duration (ms) 325.26 samples 22
 .......teal PySide6.QtCore.QSize(375, 205) 255 Segoe UI
 amber PySide6.QtCore.QSize(375, 205) 255 Segoe UI
 midnight PySide6.QtCore.QSize(375, 205) 255 Segoe UI
@@ -6,9 +6,9 @@ wallpaper PySide6.QtCore.QSize(375, 205) 255 Segoe UI
 amoled PySide6.QtCore.QSize(375, 205) 255 Segoe UI
 glass PySide6.QtCore.QSize(375, 205) 136 Segoe UI
 oneplus PySide6.QtCore.QSize(375, 205) 255 Poppins
-.....Accent worker busy False cached 1
+......Accent worker busy False cached 1
 Monitor 0 DPR 1.25 Wallpaper available True Accent #000000
 Accent worker busy False cached 2
 Monitor 1 DPR 3.0 Wallpaper available True Accent #000000
 ...
-16 passed in 14.48s
+17 passed in 16.31s

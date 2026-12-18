@@ -65,7 +65,7 @@ class BoardWindow(QQuickView):
             raise RuntimeError(self.editor.errors())
         self.page.action.connect(self.action)
         self.editor.visibleChanged.connect(self.editor_visible)
-        self.visibleChanged.connect(self.board.setVisible)
+        self.visibleChanged.connect(self.sync_visibility)
         self.loading = False
         for key in settings.DEFAULT:
             getattr(self.page,"cfg_"+key+"Changed").connect(self.preview)
@@ -107,6 +107,11 @@ class BoardWindow(QQuickView):
             self.watch(screen)
         app.aboutToQuit.connect(self.persist)
         self.drag = None
+
+    def sync_visibility(self, visible):
+        board = self.rootObject()
+        if board is not None:
+            board.setVisible(visible)
 
     def start(self):
         self.show()
@@ -216,7 +221,7 @@ class BoardWindow(QQuickView):
         self.preview()
 
     def editor_visible(self,visible):
-        if not visible:
+        if not visible and self.rootObject() is not None:
             self.apply(self.appearance)
 
     def configure(self):
