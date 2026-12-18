@@ -1,0 +1,4 @@
+reference/** -text
+*.qml -text
+*.ttf -text
+**/fonts/* -text

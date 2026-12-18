@@ -1,0 +1,11 @@
+.source/
+source.zip
+.venv/
+*.log
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.spec
+captures/
+*.pyc
