@@ -1,0 +1,9 @@
+6.12.1 Segoe UI
+Board GraphicsApi.Direct3D11 PySide6.QtCore.QSize(375, 205) 0 1.25
+0 Segoe UI
+1 Chakra Petch
+2 Orbitron
+3 Barlow
+4 Poppins
+5 Segoe UI
+ConfigAppearance GraphicsApi.Direct3D11 PySide6.QtCore.QSize(650, 763) 0 1.25

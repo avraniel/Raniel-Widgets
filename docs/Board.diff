@@ -1,0 +1,27 @@
+--- KDE
++++ Windows
+@@ -34,11 +34,9 @@
+     readonly property int idealHeight: 122 + headingHeight
+     readonly property real uiScale: Math.min(width / idealWidth, height / idealHeight)
+ 
+-    // Plasma's desktop view publishes the extracted color as each wallpaper loads.
+-    readonly property color wallpaperAccent: {
+-        const desktop = Window.window;
+-        return desktop && desktop.accentColor !== undefined ? desktop.accentColor : "transparent";
+-    }
++    property color wallpaperAccent: "transparent"
++    property url anuratiPath
++    readonly property bool anuratiReady: weekdayFont.status === FontLoader.Ready
+     readonly property color shadedAccent: Qt.darker(wallpaperAccent.a > 0
+         ? wallpaperAccent : systemPalette.highlight, 1.8)
+     readonly property color tint: {
+@@ -67,8 +65,7 @@
+ 
+     FontLoader {
+         id: weekdayFont
+-        source: StandardPaths.locate(StandardPaths.GenericDataLocation,
+-                                     "plasma/plasmoids/com.github.prayag2.modernclock/contents/fonts/Anurati.otf")
++        source: board.anuratiPath
+     }
+ 
+     FontLoader {
